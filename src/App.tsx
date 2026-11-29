@@ -1278,25 +1278,48 @@ alert("📥 Préparation de votre document... Le téléchargement va démarrer d
 // ======================================================================
   // 🎭 EFFET D'OUVERTURE CINÉMATOGRAPHIQUE (TAPE À L'ŒIL)
   // ======================================================================
-  const rideauOuverture = isInstalled && !removeCurtain && (
-    <div className="fixed inset-0 z-[99999] flex">
-      {/* ⬅️ Rideau Gauche */}
-      <div className={`w-1/2 h-full bg-white relative overflow-hidden transition-transform duration-1000 delay-100 ease-[cubic-bezier(0.25,1,0.5,1)] ${curtainOpen ? '-translate-x-full' : 'translate-x-0'} shadow-[10px_0_30px_rgba(0,0,0,0.1)] z-20`}>
-        <div className="absolute top-0 left-0 w-[200%] h-full flex flex-col items-center justify-center">
-          <img src={LOGO_URL} alt="Hakimi Plus" className={`h-20 md:h-32 object-contain drop-shadow-2xl transition-transform duration-500 ${!curtainOpen ? 'animate-pulse scale-100' : 'scale-110'}`} />
-          <div className={`mt-8 text-[#800020] font-black text-xs md:text-sm uppercase tracking-[0.3em] transition-opacity duration-300 ${curtainOpen ? 'opacity-0' : 'opacity-100'}`}>
-            Ouverture...
-          </div>
+const rideauOuverture = !removeCurtain && (
+    <div
+      className={`fixed inset-0 z-[99999] flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#4a0012] via-[#800020] to-[#2b000a] transition-all duration-700 ease-out ${
+        curtainOpen
+          ? "opacity-0 scale-110 pointer-events-none"
+          : "opacity-100 scale-100"
+      }`}
+    >
+      {/* Halo lumineux d'ambiance */}
+      <div className="absolute w-72 h-72 md:w-96 md:h-96 bg-yellow-400/15 rounded-full blur-3xl animate-pulse pointer-events-none" />
+
+      {/* Anneaux lumineux + Logo */}
+      <div className="relative flex items-center justify-center mb-8">
+        {/* Anneau extérieur lent */}
+        <div className="absolute w-36 h-36 md:w-44 md:h-44 rounded-full border border-white/15" />
+        {/* Anneau rotatif doré */}
+        <div className="w-36 h-36 md:w-44 md:h-44 rounded-full border-[3px] border-transparent border-t-yellow-400 border-r-white/70 animate-spin" />
+        {/* Médaillon blanc + Logo */}
+        <div className="absolute w-28 h-28 md:w-36 md:h-36 bg-white rounded-full shadow-[0_0_50px_rgba(0,0,0,0.45)] flex items-center justify-center p-4">
+          <img
+            src={LOGO_URL}
+            alt="Hakimi Plus"
+            className="w-full h-full object-contain animate-pulse"
+          />
         </div>
       </div>
-      {/* ➡️ Rideau Droit */}
-      <div className={`w-1/2 h-full bg-white relative overflow-hidden transition-transform duration-1000 delay-100 ease-[cubic-bezier(0.25,1,0.5,1)] ${curtainOpen ? 'translate-x-full' : 'translate-x-0'} shadow-[-10px_0_30px_rgba(0,0,0,0.1)] z-20`}>
-        <div className="absolute top-0 right-0 w-[200%] h-full flex flex-col items-center justify-center">
-          <img src={LOGO_URL} alt="Hakimi Plus" className={`h-20 md:h-32 object-contain drop-shadow-2xl transition-transform duration-500 ${!curtainOpen ? 'animate-pulse scale-100' : 'scale-110'}`} />
-          <div className={`mt-8 text-[#800020] font-black text-xs md:text-sm uppercase tracking-[0.3em] transition-opacity duration-300 ${curtainOpen ? 'opacity-0' : 'opacity-100'}`}>
-            Ouverture...
-          </div>
-        </div>
+
+      {/* Texte et slogan */}
+      <p className="text-white font-black text-sm md:text-base uppercase tracking-[0.35em] drop-shadow-md">
+        Hakimi Plus
+      </p>
+      <p className="text-yellow-300/90 font-bold text-[10px] md:text-xs uppercase tracking-[0.25em] mt-2">
+        L&apos;excellence à votre porte
+      </p>
+
+      {/* Barre de progression fluide */}
+      <div className="w-44 md:w-56 h-1 bg-white/20 rounded-full overflow-hidden mt-7">
+        <div
+          className={`h-full bg-gradient-to-r from-yellow-300 via-white to-yellow-400 rounded-full transition-all duration-700 ease-out ${
+            curtainOpen ? "w-full" : "w-2/3 animate-pulse"
+          }`}
+        />
       </div>
     </div>
   );

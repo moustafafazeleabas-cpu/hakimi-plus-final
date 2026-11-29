@@ -1870,6 +1870,63 @@ const schemaProduct = view.startsWith("produit/") && produitSelectionne ? {
                  <h1 className="sr-only">
                     Hakimi Plus — Boutique en ligne, épicerie, produits frais, surgelés et informatique à Antananarivo et Madagascar
                   </h1>
+                  {/* BANDEAU DE RÉASSURANCE PREMIUM */}
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
+                    {[
+                      {
+                        title: "Livraison rapide",
+                        sub: "Partout à Antananarivo",
+                        icon: (
+                          <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                            <path d="M13 10V3L4 14h7v7l9-11h-7z" />
+                          </svg>
+                        ),
+                      },
+                      {
+                        title: "Expédition province",
+                        sub: "Envoi sécurisé sur toute l'île",
+                        icon: (
+                          <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                            <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                            <line x1="12" y1="22.08" x2="12" y2="12" />
+                          </svg>
+                        ),
+                      },
+                      {
+                        title: "Paiement flexible",
+                        sub: "Cash, MVola & Orange Money",
+                        icon: (
+                          <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                            <rect x="2" y="5" width="20" height="14" rx="2" />
+                            <line x1="2" y1="10" x2="22" y2="10" />
+                          </svg>
+                        ),
+                      },
+                      {
+                        title: "Support WhatsApp",
+                        sub: "Réponse rapide 7j/7",
+                        icon: (
+                          <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                            <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
+                          </svg>
+                        ),
+                      },
+                    ].map((item, idx) => (
+                      <div
+                        key={idx}
+                        className="bg-white border border-gray-100 rounded-2xl p-3.5 md:p-4 flex items-center gap-3 shadow-[0_2px_10px_rgba(0,0,0,0.02)] hover:border-gray-200 transition-colors"
+                      >
+                        <div className="w-10 h-10 rounded-xl bg-red-50/70 text-[#800020] flex items-center justify-center shrink-0">
+                          {item.icon}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-xs font-extrabold text-gray-900 truncate">{item.title}</p>
+                          <p className="text-[10px] font-medium text-gray-500 truncate">{item.sub}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                   {produitsEnValeur.length > 0 && (
                     <div className="mb-16">
                       <div className="flex items-center gap-3 mb-6 border-b border-gray-100 pb-4">
@@ -3939,7 +3996,7 @@ const schemaProduct = view.startsWith("produit/") && produitSelectionne ? {
       )}
 
       {showWhatsApp && (
-        <div className="fixed bottom-6 right-6 z-[150] flex flex-col items-end gap-2">
+        <div className="fixed bottom-24 md:bottom-6 right-4 md:right-6 z-[150] flex flex-col items-end gap-2">
           <button
             onClick={() => setShowWhatsApp(false)}
             className="bg-white text-gray-400 hover:text-red-500 rounded-full w-6 h-6 flex items-center justify-center shadow-md border border-gray-100 text-xs font-black transition"
@@ -3960,6 +4017,80 @@ const schemaProduct = view.startsWith("produit/") && produitSelectionne ? {
           </a>
         </div>
       )}
+      {/* 📱 BARRE DE NAVIGATION MOBILE (STYLE APPLICATION NATIVE) */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-[140] bg-white/95 backdrop-blur-lg border-t border-gray-200/80 px-2 py-2 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+        <div className="grid grid-cols-4 gap-1 max-w-md mx-auto">
+          {[
+            {
+              id: "accueil",
+              href: "/",
+              label: "Accueil",
+              active: view === "accueil",
+              icon: (
+                <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+              ),
+            },
+            {
+              id: "catalogue",
+              href: "/catalogue",
+              label: "Boutique",
+              active: view.startsWith("catalogue") || view.startsWith("informatique"),
+              icon: (
+                <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                </svg>
+              ),
+            },
+            {
+              id: "recherche_suivi",
+              href: "/recherche_suivi",
+              label: "Suivi",
+              active: view === "recherche_suivi" || view.startsWith("suivi/"),
+              icon: (
+                <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              ),
+            },
+            {
+              id: "panier",
+              href: "/panier",
+              label: "Panier",
+              active: view === "panier",
+              badge: panier.length,
+              icon: (
+                <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <circle cx="9" cy="21" r="1" />
+                  <circle cx="20" cy="21" r="1" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6" />
+                </svg>
+              ),
+            },
+          ].map((item) => (
+            <a
+              key={item.id}
+              href={item.href}
+              onClick={(e) => navigate(e, item.id)}
+              className={`relative flex flex-col items-center justify-center py-1 rounded-xl transition-colors ${
+                item.active ? "text-[#800020]" : "text-gray-400 hover:text-gray-700"
+              }`}
+            >
+              <div className="relative">
+                {item.icon}
+                {item.badge > 0 && (
+                  <span className="absolute -top-1.5 -right-2 bg-[#800020] text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center border border-white">
+                    {item.badge}
+                  </span>
+                )}
+              </div>
+              <span className="text-[10px] font-bold mt-1">{item.label}</span>
+            </a>
+          ))}
+        </div>
+      </nav>
     </div>
     </HelmetProvider>
   );

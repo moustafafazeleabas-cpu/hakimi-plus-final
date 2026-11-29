@@ -1382,12 +1382,16 @@ const canonicalUrl = `https://www.hakimiplus.com${view === "accueil" ? "/" : "/"
     }
   };
 
-  const schemaProduct = view.startsWith("produit/") && produitSelectionne ? {
+const schemaProduct = view.startsWith("produit/") && produitSelectionne ? {
     "@context": "https://schema.org",
     "@type": "Product",
     "name": produitSelectionne.nom,
     "image": produitSelectionne.image_url ? [produitSelectionne.image_url] : [LOGO_URL],
     "description": seoDesc,
+    "brand": {
+      "@type": "Brand",
+      "name": "Hakimi Plus"
+    },
     "offers": {
       "@type": "Offer",
       "url": canonicalUrl,
@@ -1401,7 +1405,34 @@ const canonicalUrl = `https://www.hakimiplus.com${view === "accueil" ? "/" : "/"
       ),
       "availability": Number(produitSelectionne.stock_actuel) > 0 || produitSelectionne.sur_commande
         ? "https://schema.org/InStock"
-        : "https://schema.org/OutOfStock"
+        : "https://schema.org/OutOfStock",
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "MG"
+        },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 0,
+            "maxValue": 1,
+            "unitCode": "DAY"
+          },
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 3,
+            "unitCode": "DAY"
+          }
+        }
+      },
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "MG",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+      }
     }
   } : null;
 

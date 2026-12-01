@@ -1394,7 +1394,7 @@ const canonicalUrl = `https://www.hakimiplus.com${view === "accueil" ? "/" : "/"
     "@context": "https://schema.org",
     "@type": "Store",
     "name": "Hakimi Plus",
-    "url": "https://hakimiplus.com/",
+    "url": "https://www.hakimiplus.com/",
     "logo": LOGO_URL,
     "telephone": "+261348697298",
     "address": {
@@ -1707,7 +1707,7 @@ const schemaProduct = view.startsWith("produit/") && produitSelectionne ? {
                 <button
                   onClick={async () => {
                     const textePartage = "Découvre Hakimi Plus, votre magasin en ligne à Madagascar !";
-                    const urlPartage = "https://hakimiplus.com/";
+                    const urlPartage = "https://www.hakimiplus.com/";
                     
                     if (navigator.share) {
                       try {

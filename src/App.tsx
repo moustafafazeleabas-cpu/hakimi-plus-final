@@ -1429,8 +1429,13 @@ const schemaProduct = view.startsWith("produit/") && produitSelectionne ? {
       "availability": Number(produitSelectionne.stock_actuel) > 0 || produitSelectionne.sur_commande
         ? "https://schema.org/InStock"
         : "https://schema.org/OutOfStock",
-      "shippingDetails": {
+     "shippingDetails": {
         "@type": "OfferShippingDetails",
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": 3000,
+          "currency": "MGA"
+        },
         "shippingDestination": {
           "@type": "DefinedRegion",
           "addressCountry": "MG"
